@@ -1,0 +1,34 @@
+/* 全部视觉值只在这里定义：21 个自定义属性。改主题 = 换下面 4 个颜色。 */
+:root{
+  --bg: oklch(0.98 0.005 95);
+  --surface: oklch(0.955 0.008 95);
+  --text: oklch(0.21 0.012 270);
+  --accent: oklch(0.47 0.16 255);
+
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.35rem, 1.15rem + 0.9vw, 1.8rem);
+  --step-2: clamp(1.9rem, 1.5rem + 2vw, 2.9rem);
+  --step-3: clamp(2.8rem, 1.6rem + 5.5vmin, 6.2rem);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  --radius: 14px;
+  --container: 1200px;
+  --gutter: 24px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 240ms;
+}
+[data-theme="dark"]{
+  --bg: oklch(0.155 0.012 270);
+  --surface: oklch(0.205 0.014 270);
+  --text: oklch(0.955 0.006 95);
+  --accent: oklch(0.80 0.12 250);
+}

@@ -1,0 +1,17 @@
+{
+  "name": "moon-power-brief",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "qa": "python3 scripts/qa.py http://localhost:8000",
+    "axe": "python3 scripts/axe_check.py http://localhost:8000",
+    "checks": "python3 scripts/checks.py http://localhost:8000"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}
