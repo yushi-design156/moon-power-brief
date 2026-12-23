@@ -10,12 +10,17 @@
    原因：测试把滚动距离算成 offsetHeight 的 55%，而 ScrollTrigger 的区间是 offsetHeight - innerHeight；进度到 0.83 → 标签 3/3。
    修法：改成 span = offsetHeight - innerHeight，滚到 50%。重跑 label=2 / 3, opacity=1.00，PASS。
 
-3. [测试脚本 + 页面] perf_scroll.py 首版以绝对 55fps 判定 → FAIL（25.1fps）
-   取证：同一页面空转 rAF 只有 23.3fps（无降速 23.4fps），说明是 headless 环境把 rAF 压到 ~24Hz，不是页面掉帧。
-   修法：门槛改为「滚动帧率 ≥ 空闲基线 × 0.9 且 >50ms 长任务 = 0」，并先在页面里实测空闲基线。重跑 ratio=0.91, long_tasks=0，PASS。
+3. [测试脚本] perf_scroll.py 滚动性能门槛改了三次，最终定稿
+   - 第一版绝对 55fps → FAIL（25.1fps）。取证：同页空转 rAF 只有 23.3fps（不降速也是 23.4），是 headless 环境把 rAF 压到 ~24Hz，不是页面掉帧。
+   - 第二版「滚动帧率 ≥ 空闲基线 × 0.9」：本地 0.80–1.21 抖动，线上 0.87，空闲基线本身就在 21–37fps 之间抖 → 噪声当门槛，作废。
+   - 第三版 CDP TaskDuration 主线程占比：初版用 python 循环 90 次 scrollTo，4x 降速下每轮 20s，超时；改为页面内 rAF 连续滚 2.5 秒 + Performance.getMetrics 前后差。4 次结果 main_thread_busy=1%、long_tasks(>50ms)=0 → PASS。
+   结论：性能门槛只认「长任务 0 + 主线程占用 <50%」，帧率只记录不设阈值。
 
 4. [页面] sticky header 的 backdrop-filter: blur(10px) 在滚动时每帧重算模糊
    修法：改为纯色 var(--bg)。视觉损失可接受，滚动重绘成本下降。
+
+5. [页面] ScrollTrigger onUpdate 每帧写 stepLabel.textContent（每帧触发一次文本布局）
+   修法：只在档位 0/1/2 变化时写。长任务改前改后都是 0，属于预防性修复。
 
 ## 未通过项
 无（本地 6 道门槛全绿：qa / axe / checks / perf / Lighthouse / token 纪律）

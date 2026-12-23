@@ -70,6 +70,7 @@
     var states = gsap.utils.toArray('#story .state');
     var bar = document.getElementById('bar');
     var label = document.getElementById('stepLabel');
+    var step = -1;
     var tl = gsap.timeline({
       scrollTrigger: {
         trigger: '#story',
@@ -78,7 +79,8 @@
         scrub: true,
         onUpdate: function (self) {
           bar.style.transform = 'scaleX(' + self.progress + ')';
-          label.textContent = (Math.min(2, Math.floor(self.progress * 3)) + 1) + ' / 3';
+          var s = Math.min(2, Math.floor(self.progress * 3));
+          if (s !== step) { step = s; label.textContent = (s + 1) + ' / 3'; }
         }
       }
     });
